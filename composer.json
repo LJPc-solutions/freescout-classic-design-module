@@ -1,0 +1,26 @@
+{
+    "name": "freescout/ljpcclassicdesignmodule",
+    "description": "Brings back the FreeScout 1.8.254 design",
+    "license": "AGPL-3.0-only",
+    "authors": [
+        {
+            "name": "LJPc solutions",
+            "email": "info@ljpc.nl"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Modules\\LJPcClassicDesignModule\\Providers\\LJPcClassicDesignModuleServiceProvider"
+            ],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\LJPcClassicDesignModule\\": ""
+        }
+    }
+}

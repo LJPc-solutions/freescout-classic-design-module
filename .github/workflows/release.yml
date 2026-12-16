@@ -1,0 +1,50 @@
+name: Release
+
+on:
+    push:
+        tags:
+            - '*'
+
+permissions:
+    contents: write
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Check version numbers
+              run: |
+                  # FreeScout reads version.txt of the latest release and compares it with module.json
+                  # of the installed module, so both have to match the tag, otherwise it keeps offering
+                  # the same update.
+                  tag="${GITHUB_REF_NAME#v}"
+                  module_version="$(jq -r .version module.json)"
+                  file_version="$(tr -d '[:space:]' < version.txt)"
+                  if [ "$tag" != "$module_version" ] || [ "$tag" != "$file_version" ]; then
+                      echo "Tag ${GITHUB_REF_NAME} does not match module.json (${module_version}) and version.txt (${file_version})"
+                      exit 1
+                  fi
+
+            - name: Prepare files
+              run: |
+                  mkdir LJPcClassicDesignModule
+                  # Move all files except .git, .github, .gitignore and README.md into the LJPcClassicDesignModule folder
+                  find . -maxdepth 1 ! -name .git ! -name .github ! -name .gitignore ! -name LJPcClassicDesignModule ! -name . ! -name README.md -exec mv {} LJPcClassicDesignModule/ \;
+
+            - name: Archive module
+              run: |
+                  zip -r "${GITHUB_REF_NAME}.zip" LJPcClassicDesignModule
+                  cp "${GITHUB_REF_NAME}.zip" latest.zip
+
+            - name: Create release
+              uses: softprops/action-gh-release@v2
+              with:
+                  # version.txt comes from the same release as latest.zip, so FreeScout never sees a
+                  # version number whose zip is not there yet.
+                  files: |
+                      ${{ github.ref_name }}.zip
+                      latest.zip
+                      LJPcClassicDesignModule/version.txt

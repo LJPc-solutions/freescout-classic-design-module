@@ -1,0 +1,167 @@
+/*
+ * LJPc classic design module.
+ *
+ * FreeScout 1.8.255 added markup that the 1.8.254 stylesheets know nothing about.
+ * The rules below hide it or give it the 1.8.254 look. This file is loaded right
+ * after the 1.8.254 style.css, and every rule only applies to body.classic-design,
+ * the class the module adds to the body.
+ */
+
+/* Top bar: no appearance menu, no search box and no company name next to the logo. */
+body.classic-design .navbar .nav-appearance,
+body.classic-design .navbar .nav-search,
+body.classic-design .navbar-brand .navbar-brand-name {
+    display: none !important;
+}
+
+/*
+ * The search icon with its dropdown, which 1.8.255 only shows on small screens. It is the only item of the
+ * right-hand menu with these classes; no :has(), so browsers without it still get a way to search.
+ */
+@media (min-width: 992px) {
+    body.classic-design .navbar-right > li.dropdown.hidden-md.hidden-lg {
+        display: block !important;
+    }
+}
+
+/* Sidebar: no large "New Conversation" button above the folders and no button labels. */
+body.classic-design .sidebar-new-conv,
+body.classic-design .sidebar-buttons .sidebar-btn-label {
+    display: none !important;
+}
+
+/* The small "New Conversation" button next to the mailbox settings, which 1.8.255 only shows on small screens. */
+@media (min-width: 992px) {
+    body.classic-design .sidebar-buttons > a.btn.hidden-md.hidden-lg {
+        display: table-cell !important;
+    }
+}
+
+/*
+ * Icons that 1.8.255 renamed to names the Glyphicons font does not have, or has with another look:
+ * a pen for New Conversation (1.8.254 showed an envelope), contact-round for the Assigned folder
+ * (1.8.254: user) and an outlined star for the Starred folder (1.8.254: a filled star).
+ */
+body.classic-design .glyphicon-square-pen:before {
+    content: "\2709";
+}
+body.classic-design .glyphicon-contact-round:before {
+    content: "\e008";
+}
+body.classic-design .sidebar-menu > li.star-empty > a > .glyphicon-star-empty:before {
+    content: "\e006";
+}
+
+/*
+ * Empty Trash and Delete All: 1.8.255 moved the button from a bar above the conversation list
+ * into the sidebar and into a heading of the list. The sidebar button is hidden, and the heading
+ * becomes the 1.8.254 bar with only the button in it.
+ */
+body.classic-design .sidebar-buttons > a.folder-clear-action {
+    display: none !important;
+}
+/* Bootstrap squares the corners of a group that is not the first child, which the hidden button makes it. */
+body.classic-design .sidebar-buttons > a.folder-clear-action:first-child + .btn-group > a.btn {
+    border-radius: 14px 0 0 14px;
+}
+body.classic-design .sidebar-buttons > a.folder-clear-action:first-child + .btn-group:last-child > a.btn {
+    border-radius: 14px;
+}
+@media (max-width: 991px) {
+    /* The hidden button is the first child now, so this 1.8.254 rule needs the extra selector. */
+    body.classic-design .sidebar-buttons.has-settings > a.folder-clear-action:first-child + .btn-group a.btn {
+        padding-left: 9px;
+    }
+}
+body.classic-design .table-conversations .conv-table-caption.conv-table-caption-with-action {
+    background-color: #deecf9;
+    border-bottom: 1px solid #d4d9dd;
+    caption-side: top;
+    color: #253540;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 30px;
+    padding: 12px 18px;
+    text-align: start;
+}
+body.classic-design .conv-table-caption-with-action .conv-table-title > h1,
+body.classic-design .conv-table-caption-with-action .conv-table-title > .conv-table-count {
+    display: none;
+}
+@media (max-width: 1000px) {
+    /* Here the 1.8.254 stylesheet turns the table into blocks, so the caption would only be as wide as the button. */
+    body.classic-design .table-conversations .conv-table-caption.conv-table-caption-with-action {
+        display: block;
+    }
+}
+
+/* Conversation list: no folder heading above the table and no initials next to the customer. */
+body.classic-design .table-conversations .conv-table-caption:not(.conv-table-caption-with-action),
+body.classic-design .table-conversations .conv-customer-avatar {
+    display: none !important;
+}
+
+/* Who closed or deleted the conversation: a small grey line under the date. */
+body.classic-design .conv-date-actor {
+    color: #93a1af;
+    font-size: 11px;
+    font-weight: normal;
+    line-height: 13px;
+    overflow: hidden;
+    padding: 0 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+@media (min-width: 1001px) {
+    body.classic-design .table-conversations tr.has-date-actor td.conv-date a {
+        padding-bottom: 2px !important;
+    }
+}
+@media (max-width: 1000px) {
+    /* The narrow list has a fixed row height and no free spot for it. */
+    body.classic-design .conv-date-actor {
+        display: none;
+    }
+}
+
+/* Search: 1.8.255 added space below the tabs above the conversation results. */
+body.classic-design .search-results > .nav-tabs-main.margin-bottom {
+    margin-bottom: 0 !important;
+}
+
+/* Settings: 1.8.255 wraps every settings page in an extra .row, which would move the form 15px to the left. */
+body.classic-design .row-container.form-container > .row > .col-xs-12 > .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Logs: 1.8.255 removed the padding around the log viewer. */
+body.classic-design #laravel-logs {
+    padding: 0 15px 15px;
+}
+
+/* The "Spread the Word" dialog of 1.8.255 (dashboard footer link), styled as in 1.8.255. */
+body.classic-design #spread-the-word-modal .spread-the-word-buttons .btn {
+    color: #fff;
+    font-weight: bold;
+    margin: 0 5px 10px 5px;
+    min-width: 140px;
+}
+body.classic-design #spread-the-word-modal .spread-the-word-facebook {
+    background-color: #1877f2;
+    border-color: #1877f2;
+}
+body.classic-design #spread-the-word-modal .spread-the-word-facebook:hover,
+body.classic-design #spread-the-word-modal .spread-the-word-facebook:focus {
+    background-color: #1465d0;
+    border-color: #1465d0;
+}
+body.classic-design #spread-the-word-modal .spread-the-word-x {
+    background-color: #000;
+    border-color: #000;
+}
+body.classic-design #spread-the-word-modal .spread-the-word-x:hover,
+body.classic-design #spread-the-word-modal .spread-the-word-x:focus {
+    background-color: #333;
+    border-color: #333;
+}
