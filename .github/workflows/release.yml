@@ -40,7 +40,10 @@ jobs:
                   cp "${GITHUB_REF_NAME}.zip" latest.zip
 
             - name: Create version.txt
-              run: cp LJPcClassicDesignModule/version.txt version.txt
+              run: |
+                  mv LJPcClassicDesignModule/version.txt version.txt
+                  # The upload below would also match the files in this folder.
+                  rm -rf LJPcClassicDesignModule
 
             # FreeScout looks for updates on resources.ljpc.network, the same as for our other modules
             # (latestVersionUrl and latestVersionZipUrl in module.json).
@@ -67,4 +70,4 @@ jobs:
                   files: |
                       ${{ github.ref_name }}.zip
                       latest.zip
-                      LJPcClassicDesignModule/version.txt
+                      version.txt
