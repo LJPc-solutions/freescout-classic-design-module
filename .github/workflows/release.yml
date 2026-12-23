@@ -39,6 +39,26 @@ jobs:
                   zip -r "${GITHUB_REF_NAME}.zip" LJPcClassicDesignModule
                   cp "${GITHUB_REF_NAME}.zip" latest.zip
 
+            - name: Create version.txt
+              run: cp LJPcClassicDesignModule/version.txt version.txt
+
+            # FreeScout looks for updates on resources.ljpc.network, the same as for our other modules
+            # (latestVersionUrl and latestVersionZipUrl in module.json).
+            - name: Upload to FTP
+              uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+              with:
+                  server: ${{ secrets.FTP_SERVER }}
+                  username: ${{ secrets.FTP_USERNAME }}
+                  password: ${{ secrets.FTP_PASSWORD }}
+                  local-dir: ./
+                  server-dir: './'
+                  exclude: |
+                      **
+                      !latest.zip
+                      !${{ github.ref_name }}.zip
+                      !version.txt
+
+            # Version 1.0.0 still looks for updates here, so every GitHub release keeps these files.
             - name: Create release
               uses: softprops/action-gh-release@v2
               with:

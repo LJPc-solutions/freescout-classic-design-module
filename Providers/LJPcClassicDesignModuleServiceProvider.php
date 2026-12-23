@@ -84,6 +84,13 @@ class LJPcClassicDesignModuleServiceProvider extends ServiceProvider
             echo view(self::ALIAS.'::footer')->render();
         });
 
+        // New Conversation and Mailbox Settings back in the bar below the folders (see the view).
+        Eventy::addAction('mailbox.after_sidebar_buttons', function () {
+            if (self::assetsAvailable()) {
+                echo view(self::ALIAS.'::sidebar-buttons')->render();
+            }
+        });
+
         // Every rule in classic-design.css starts with body.classic-design.
         // Spaces around the class, as other modules echo their classes without one.
         Eventy::addAction('body.class', function () {

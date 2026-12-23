@@ -24,8 +24,13 @@ body.classic-design .navbar-brand .navbar-brand-name {
     }
 }
 
-/* Sidebar: no large "New Conversation" button above the folders and no button labels. */
-body.classic-design .sidebar-new-conv,
+/*
+ * Sidebar: no large "New Conversation" button above the folders (1.8.255) and no button labels.
+ * 1.8.256 puts New Conversation and Mailbox Settings together above the folders. Those buttons have no
+ * hidden-xs class: Resources/views/sidebar-buttons.blade.php moves them to the bar below the folders.
+ */
+body.classic-design .sidebar-new-conv.hidden-xs,
+body.classic-design .sidebar-buttons .sidebar-new-conv-text,
 body.classic-design .sidebar-buttons .sidebar-btn-label {
     display: none !important;
 }
@@ -47,6 +52,10 @@ body.classic-design .glyphicon-square-pen:before {
 }
 body.classic-design .glyphicon-contact-round:before {
     content: "\e008";
+}
+/* Unfollow has an icon of its own since 1.8.256, 1.8.254 used the bell for both. */
+body.classic-design .glyphicon-bell-off:before {
+    content: "\e123";
 }
 body.classic-design .sidebar-menu > li.star-empty > a > .glyphicon-star-empty:before {
     content: "\e006";
@@ -122,6 +131,25 @@ body.classic-design .conv-date-actor {
     body.classic-design .conv-date-actor {
         display: none;
     }
+}
+
+/*
+ * Conversation toolbar: 1.8.256 repeats the items of "More Actions" as buttons in the toolbar and hides
+ * the ones that fit there from the menu. Here they only are in the menu, all of them.
+ */
+body.classic-design .conv-actions > .conv-actions-copies {
+    display: none !important;
+}
+
+/* Dialogs: 1.8.256 draws the loading icon with CSS, 1.8.254 showed this image. */
+body.classic-design .fs-spinner {
+    background: url('../../img/loader-grey.gif') no-repeat center / 31px 31px;
+    height: 31px;
+    left: 50%;
+    margin: -15px 0 0 -15px;
+    position: absolute;
+    top: 50%;
+    width: 31px;
 }
 
 /* Search: 1.8.255 added space below the tabs above the conversation results. */
