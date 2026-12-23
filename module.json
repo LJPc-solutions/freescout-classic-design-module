@@ -2,7 +2,7 @@
     "name": "LJPc classic design module",
     "alias": "ljpcclassicdesignmodule",
     "description": "Brings back the FreeScout 1.8.254 design: the old stylesheets, Liberation Sans, Glyphicons and the search dropdown in the top bar. Dark mode is off while the module is active.",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "detailsUrl": "https://github.com/LJPc-solutions/freescout-classic-design-module",
     "author": "LJPc solutions",
     "authorUrl": "https://ljpc.solutions",
@@ -13,7 +13,7 @@
         "design",
         "theme"
     ],
-    "img": "https://resources.ljpc.network/general/favicon-192.png",
+    "img": "/modules/ljpcclassicdesignmodule/images/module.svg",
     "active": 0,
     "order": 0,
     "providers": [

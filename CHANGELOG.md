@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-23)
+
+The module has its own icon on the Modules page. Nothing else changed.
+
 ## 1.0.1 (2026-12-23)
 
 For FreeScout 1.8.256, which changed the buttons in the sidebar and in the conversation toolbar:
