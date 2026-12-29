@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 (2026-12-29)
+
+For FreeScout 1.8.257: the list next to a conversation shows the dashed line above the current conversation again when that conversation is further down the list.
+
 ## 1.0.2 (2026-12-23)
 
 The module has its own icon on the Modules page. Nothing else changed.
